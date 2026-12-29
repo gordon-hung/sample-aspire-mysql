@@ -1,0 +1,12 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="BCrypt.Net-Next" Version="4.2.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SampleAspireMySQL.Core\SampleAspireMySQL.Core.csproj" />
+    <ProjectReference Include="..\SampleAspireMySQL.MigrationEntry\SampleAspireMySQL.MigrationEntry.csproj" />
+  </ItemGroup>
+
+</Project>

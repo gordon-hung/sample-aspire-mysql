@@ -1,6 +1,6 @@
-﻿# ghlearning-aspire-mysql-sample
+﻿# sample-aspire-mysql
 
-[![.NET](https://github.com/gordon-hung/ghlearning-aspire-mysql-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-aspire-mysql-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-aspire-mysql-sample) [![codecov](https://codecov.io/gh/gordon-hung/ghlearning-aspire-mysql-sample/graph/badge.svg)](https://codecov.io/gh/gordon-hung/ghlearning-aspire-mysql-sample)
+[![.NET](https://github.com/gordon-hung/sample-aspire-mysql/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-aspire-mysql/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/sample-aspire-mysql) [![codecov](https://codecov.io/gh/gordon-hung/sample-aspire-mysql/graph/badge.svg)](https://codecov.io/gh/gordon-hung/sample-aspire-mysql)
 
 **English** | [繁體中文](README.zh-TW.md)
 
@@ -21,17 +21,17 @@ A .NET Aspire sample that stores users in **MySQL** through the Aspire Pomelo My
 
 | Project | Responsibility |
 |---|---|
-| `Aspire.MySQLSample.AppHost` | Aspire app host. Adds the `mysql` server and `mysqldb` database, then the migration, seeding and RESTful projects with `AddDotnetProject`. |
-| `Aspire.MySQLSample.ServiceDefaults` | Shared Aspire defaults: OpenTelemetry, health checks, service discovery and resilience. |
-| `Aspire.MySQLSample.MigrationEntry` | `MySqlContext`, the `users` entity configuration and the EF Core migrations. |
-| `Aspire.MySQLSample.AppDataMigration` | Applies the migrations at startup. The app host starts seeding only after its `/health` answers, and RESTful only after seeding is healthy, so nothing runs against an unmigrated schema. |
-| `Aspire.MySQLSample.AppDataSeeding` | Seeds the users `gordon.hung` and `andy.lin` at startup. |
-| `Aspire.MySQLSample.AppRESTful` | Web API. `UsersController` sends MediatR requests. |
-| `Aspire.MySQLSample.Core` | Application layer: MediatR handlers and the repository, hasher and id generator abstractions. |
-| `Aspire.MySQLSample.Repositories` | EF Core `UserRepository`, BCrypt `PasswordHasher` and base-36 `UserIdGenerator`. |
-| `Aspire.MySQLSample.Core.UnitTest` / `Repositories.UnitTest` | Unit tests; the repository tests use the EF Core InMemory provider. |
-| `Aspire.MySQLSample.IntegrationTest` | In-process API tests with `WebApplicationFactory` and a substituted `IMediator`. No MySQL server is needed. |
-| `Aspire.MySQLSample.AppData.UnitTest` | Startup tests for the migration and seeding apps with a substituted migrator and `IUserRepository`. No MySQL server is needed. |
+| `SampleAspireMySQL.AppHost` | Aspire app host. Adds the `mysql` server and `mysqldb` database, then the migration, seeding and RESTful projects with `AddDotnetProject`. |
+| `SampleAspireMySQL.ServiceDefaults` | Shared Aspire defaults: OpenTelemetry, health checks, service discovery and resilience. |
+| `SampleAspireMySQL.MigrationEntry` | `MySqlContext`, the `users` entity configuration and the EF Core migrations. |
+| `SampleAspireMySQL.AppDataMigration` | Applies the migrations at startup. The app host starts seeding only after its `/health` answers, and RESTful only after seeding is healthy, so nothing runs against an unmigrated schema. |
+| `SampleAspireMySQL.AppDataSeeding` | Seeds the users `gordon.hung` and `andy.lin` at startup. |
+| `SampleAspireMySQL.AppRESTful` | Web API. `UsersController` sends MediatR requests. |
+| `SampleAspireMySQL.Core` | Application layer: MediatR handlers and the repository, hasher and id generator abstractions. |
+| `SampleAspireMySQL.Repositories` | EF Core `UserRepository`, BCrypt `PasswordHasher` and base-36 `UserIdGenerator`. |
+| `SampleAspireMySQL.Core.UnitTest` / `Repositories.UnitTest` | Unit tests; the repository tests use the EF Core InMemory provider. |
+| `SampleAspireMySQL.IntegrationTest` | In-process API tests with `WebApplicationFactory` and a substituted `IMediator`. No MySQL server is needed. |
+| `SampleAspireMySQL.AppData.UnitTest` | Startup tests for the migration and seeding apps with a substituted migrator and `IUserRepository`. No MySQL server is needed. |
 
 ## API
 
@@ -50,13 +50,13 @@ Prerequisites: [.NET 11 SDK](https://dotnet.microsoft.com/download) and a contai
 dotnet restore
 dotnet build
 dotnet test
-dotnet run --project Aspire.MySQLSample.AppHost
+dotnet run --project SampleAspireMySQL.AppHost
 ```
 
 To add a migration (requires the `dotnet-ef` tool; `MigrationsContextFactory` reads `ConnectionStrings:mysql`, for example from the `ConnectionStrings__mysql` environment variable):
 
 ```bash
-dotnet ef migrations add <Name> --project Aspire.MySQLSample.MigrationEntry
+dotnet ef migrations add <Name> --project SampleAspireMySQL.MigrationEntry
 ```
 
 ## For AI agents

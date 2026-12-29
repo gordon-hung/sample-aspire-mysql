@@ -1,6 +1,6 @@
-﻿# ghlearning-aspire-mysql-sample
+﻿# sample-aspire-mysql
 
-[![.NET](https://github.com/gordon-hung/ghlearning-aspire-mysql-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-aspire-mysql-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-aspire-mysql-sample) [![codecov](https://codecov.io/gh/gordon-hung/ghlearning-aspire-mysql-sample/graph/badge.svg)](https://codecov.io/gh/gordon-hung/ghlearning-aspire-mysql-sample)
+[![.NET](https://github.com/gordon-hung/sample-aspire-mysql/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-aspire-mysql/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/sample-aspire-mysql) [![codecov](https://codecov.io/gh/gordon-hung/sample-aspire-mysql/graph/badge.svg)](https://codecov.io/gh/gordon-hung/sample-aspire-mysql)
 
 [English](README.md) | **繁體中文**
 
@@ -21,17 +21,17 @@
 
 | 專案 | 職責 |
 |---|---|
-| `Aspire.MySQLSample.AppHost` | Aspire app host。加入 `mysql` 伺服器與 `mysqldb` 資料庫，並以 `AddDotnetProject` 加入 migration、seeding 與 RESTful 專案。 |
-| `Aspire.MySQLSample.ServiceDefaults` | 共用的 Aspire 預設：OpenTelemetry、健康檢查、服務探索與韌性。 |
-| `Aspire.MySQLSample.MigrationEntry` | `MySqlContext`、`users` 實體設定與 EF Core migration。 |
-| `Aspire.MySQLSample.AppDataMigration` | 啟動時套用 migration。App host 會等它的 `/health` 回應後才啟動 seeding，seeding 健康後才啟動 RESTful，確保不會在尚未 migration 的 schema 上執行。 |
-| `Aspire.MySQLSample.AppDataSeeding` | 啟動時建立使用者 `gordon.hung` 與 `andy.lin`。 |
-| `Aspire.MySQLSample.AppRESTful` | Web API。`UsersController` 送出 MediatR 請求。 |
-| `Aspire.MySQLSample.Core` | 應用層：MediatR handler 以及 repository、雜湊、id 產生器抽象。 |
-| `Aspire.MySQLSample.Repositories` | EF Core `UserRepository`、BCrypt `PasswordHasher` 與 36 進位 `UserIdGenerator`。 |
-| `Aspire.MySQLSample.Core.UnitTest` / `Repositories.UnitTest` | 單元測試；repository 測試使用 EF Core InMemory provider。 |
-| `Aspire.MySQLSample.IntegrationTest` | 以 `WebApplicationFactory` 與模擬的 `IMediator` 進行程序內 API 測試，不需要 MySQL 伺服器。 |
-| `Aspire.MySQLSample.AppData.UnitTest` | 以模擬的 migrator 與 `IUserRepository` 測試 migration 與 seeding 應用程式的啟動流程，不需要 MySQL 伺服器。 |
+| `SampleAspireMySQL.AppHost` | Aspire app host。加入 `mysql` 伺服器與 `mysqldb` 資料庫，並以 `AddDotnetProject` 加入 migration、seeding 與 RESTful 專案。 |
+| `SampleAspireMySQL.ServiceDefaults` | 共用的 Aspire 預設：OpenTelemetry、健康檢查、服務探索與韌性。 |
+| `SampleAspireMySQL.MigrationEntry` | `MySqlContext`、`users` 實體設定與 EF Core migration。 |
+| `SampleAspireMySQL.AppDataMigration` | 啟動時套用 migration。App host 會等它的 `/health` 回應後才啟動 seeding，seeding 健康後才啟動 RESTful，確保不會在尚未 migration 的 schema 上執行。 |
+| `SampleAspireMySQL.AppDataSeeding` | 啟動時建立使用者 `gordon.hung` 與 `andy.lin`。 |
+| `SampleAspireMySQL.AppRESTful` | Web API。`UsersController` 送出 MediatR 請求。 |
+| `SampleAspireMySQL.Core` | 應用層：MediatR handler 以及 repository、雜湊、id 產生器抽象。 |
+| `SampleAspireMySQL.Repositories` | EF Core `UserRepository`、BCrypt `PasswordHasher` 與 36 進位 `UserIdGenerator`。 |
+| `SampleAspireMySQL.Core.UnitTest` / `Repositories.UnitTest` | 單元測試；repository 測試使用 EF Core InMemory provider。 |
+| `SampleAspireMySQL.IntegrationTest` | 以 `WebApplicationFactory` 與模擬的 `IMediator` 進行程序內 API 測試，不需要 MySQL 伺服器。 |
+| `SampleAspireMySQL.AppData.UnitTest` | 以模擬的 migrator 與 `IUserRepository` 測試 migration 與 seeding 應用程式的啟動流程，不需要 MySQL 伺服器。 |
 
 ## API
 
@@ -50,13 +50,13 @@
 dotnet restore
 dotnet build
 dotnet test
-dotnet run --project Aspire.MySQLSample.AppHost
+dotnet run --project SampleAspireMySQL.AppHost
 ```
 
 新增 migration（需要 `dotnet-ef` 工具；`MigrationsContextFactory` 會讀取 `ConnectionStrings:mysql`，例如透過環境變數 `ConnectionStrings__mysql` 設定）：
 
 ```bash
-dotnet ef migrations add <Name> --project Aspire.MySQLSample.MigrationEntry
+dotnet ef migrations add <Name> --project SampleAspireMySQL.MigrationEntry
 ```
 
 ## 給 AI 代理

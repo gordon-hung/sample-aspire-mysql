@@ -1,6 +1,6 @@
 ﻿# AGENTS.md
 
-Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **ghlearning-aspire-mysql-sample**.
+Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **sample-aspire-mysql**.
 
 ## Read the README first
 
@@ -15,22 +15,22 @@ The README explains what this sample demonstrates, how it is organised and how t
 
 ## Repository facts
 
-- GitHub: `gordon-hung/ghlearning-aspire-mysql-sample`
-- Solution: `Aspire.MySQLSample.sln`
+- GitHub: `gordon-hung/sample-aspire-mysql`
+- Solution: `SampleAspireMySQL.sln`
 - Target framework: .NET 11 (`net11.0`), defined once in `Directory.Build.props` together with `ImplicitUsings` and `Nullable`. Do not add `<TargetFramework>` to individual project files.
 - Projects:
-  - `Aspire.MySQLSample.AppDataMigration/Aspire.MySQLSample.AppDataMigration.csproj` (web)
-  - `Aspire.MySQLSample.AppDataSeeding/Aspire.MySQLSample.AppDataSeeding.csproj` (web)
-  - `Aspire.MySQLSample.AppHost/Aspire.MySQLSample.AppHost.csproj` (Aspire app host)
-  - `Aspire.MySQLSample.AppRESTful/Aspire.MySQLSample.AppRESTful.csproj` (web)
-  - `Aspire.MySQLSample.Core.UnitTest/Aspire.MySQLSample.Core.UnitTest.csproj` (tests)
-  - `Aspire.MySQLSample.Core/Aspire.MySQLSample.Core.csproj` (library)
-  - `Aspire.MySQLSample.IntegrationTest/Aspire.MySQLSample.IntegrationTest.csproj` (tests)
-  - `Aspire.MySQLSample.MigrationEntry/Aspire.MySQLSample.MigrationEntry.csproj` (library)
-  - `Aspire.MySQLSample.Repositories.UnitTest/Aspire.MySQLSample.Repositories.UnitTest.csproj` (tests)
-  - `Aspire.MySQLSample.AppData.UnitTest/Aspire.MySQLSample.AppData.UnitTest.csproj` (tests)
-  - `Aspire.MySQLSample.Repositories/Aspire.MySQLSample.Repositories.csproj` (library)
-  - `Aspire.MySQLSample.ServiceDefaults/Aspire.MySQLSample.ServiceDefaults.csproj` (library)
+  - `SampleAspireMySQL.AppDataMigration/SampleAspireMySQL.AppDataMigration.csproj` (web)
+  - `SampleAspireMySQL.AppDataSeeding/SampleAspireMySQL.AppDataSeeding.csproj` (web)
+  - `SampleAspireMySQL.AppHost/SampleAspireMySQL.AppHost.csproj` (Aspire app host)
+  - `SampleAspireMySQL.AppRESTful/SampleAspireMySQL.AppRESTful.csproj` (web)
+  - `SampleAspireMySQL.Core.UnitTest/SampleAspireMySQL.Core.UnitTest.csproj` (tests)
+  - `SampleAspireMySQL.Core/SampleAspireMySQL.Core.csproj` (library)
+  - `SampleAspireMySQL.IntegrationTest/SampleAspireMySQL.IntegrationTest.csproj` (tests)
+  - `SampleAspireMySQL.MigrationEntry/SampleAspireMySQL.MigrationEntry.csproj` (library)
+  - `SampleAspireMySQL.Repositories.UnitTest/SampleAspireMySQL.Repositories.UnitTest.csproj` (tests)
+  - `SampleAspireMySQL.AppData.UnitTest/SampleAspireMySQL.AppData.UnitTest.csproj` (tests)
+  - `SampleAspireMySQL.Repositories/SampleAspireMySQL.Repositories.csproj` (library)
+  - `SampleAspireMySQL.ServiceDefaults/SampleAspireMySQL.ServiceDefaults.csproj` (library)
 
 ## Build and test
 
@@ -60,4 +60,4 @@ CI runs on GitHub Actions: `.github/workflows/codecov.yml`, `.github/workflows/d
 - Unit tests must not need a running database or container; fake client interfaces with NSubstitute.
 - Handlers and repository implementations are `internal`; test projects see them through `InternalsVisibleTo` (plus `DynamicProxyGenAssembly2` for NSubstitute).
 - Keep the EF Core packages on the latest 9.0.x: Pomelo.EntityFrameworkCore.MySql 9.0.0 (required by Aspire.Pomelo.EntityFrameworkCore.MySql 17) supports EF Core `[9.0.0, 9.0.999]` only. `Microsoft.EntityFrameworkCore.Relational` and `MySqlConnector` are referenced explicitly in MigrationEntry to avoid version conflicts and a vulnerable transitive MySqlConnector.
-- `Aspire.MySQLSample.IntegrationTest` runs the API in-process with `WebApplicationFactory<Program>` and replaces `IMediator`; it must not need a MySQL server.
+- `SampleAspireMySQL.IntegrationTest` runs the API in-process with `WebApplicationFactory<Program>` and replaces `IMediator`; it must not need a MySQL server.
