@@ -59,6 +59,6 @@ app.MapControllers();
 
 var factory = app.Services.GetRequiredService<IDbContextFactory<MySqlContext>>();
 using var context = await factory.CreateDbContextAsync().ConfigureAwait(false);
-context.Database.Migrate();
+await context.Database.MigrateAsync().ConfigureAwait(false);
 
-app.Run();
+await app.RunAsync().ConfigureAwait(false);

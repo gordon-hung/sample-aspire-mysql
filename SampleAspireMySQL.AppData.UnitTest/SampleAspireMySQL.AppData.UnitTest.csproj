@@ -17,6 +17,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<ProjectReference Include="..\SampleAspireMySQL.AppHost\SampleAspireMySQL.AppHost.csproj" />
 		<ProjectReference Include="..\SampleAspireMySQL.AppDataMigration\SampleAspireMySQL.AppDataMigration.csproj" />
 		<ProjectReference Include="..\SampleAspireMySQL.AppDataSeeding\SampleAspireMySQL.AppDataSeeding.csproj" />
 	</ItemGroup>

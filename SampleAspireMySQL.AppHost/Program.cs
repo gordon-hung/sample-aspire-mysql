@@ -6,7 +6,7 @@ var mysqldb = mysql.AddDatabase("mysqldb");
 var migration = builder.AddDotnetProject("sample-aspire-mysql-app-data-migration", "../SampleAspireMySQL.AppDataMigration/SampleAspireMySQL.AppDataMigration.csproj")
 	.WithReference(mysqldb)
 	.WaitFor(mysqldb)
-	// /health only answers after Database.Migrate() has finished, so dependants start on a migrated schema.
+	// /health only answers after Database.MigrateAsync() has finished, so dependants start on a migrated schema.
 	.WithHttpHealthCheck("/health");
 
 var seeding = builder.AddDotnetProject("sample-aspire-mysql-app-data-seeding", "../SampleAspireMySQL.AppDataSeeding/SampleAspireMySQL.AppDataSeeding.csproj")
@@ -22,4 +22,4 @@ builder.AddDotnetProject("sample-aspire-mysql-app-restful", "../SampleAspireMySQ
 	.WithExternalHttpEndpoints()
 	.WaitFor(seeding);
 
-builder.Build().Run();
+await builder.Build().RunAsync().ConfigureAwait(false);
