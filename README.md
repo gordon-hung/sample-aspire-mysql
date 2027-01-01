@@ -22,7 +22,7 @@ A .NET Aspire sample that stores users in **MySQL** through the Aspire Pomelo My
 | Project | Responsibility |
 |---|---|
 | `SampleAspireMySQL.AppHost` | Aspire app host. Adds the `mysql` server and `mysqldb` database, then the migration, seeding and RESTful projects with `AddDotnetProject`. |
-| `SampleAspireMySQL.ServiceDefaults` | Shared Aspire defaults: OpenTelemetry, health checks, service discovery and resilience. |
+| `SampleAspireMySQL.ServiceDefaults` | Shared Aspire defaults: OpenTelemetry, health checks, service discovery and resilience, plus the Web API setup that the migration, seeding and RESTful apps have in common (controllers, Swagger, `InfoControllerBase`). |
 | `SampleAspireMySQL.MigrationEntry` | `MySqlContext`, the `users` entity configuration and the EF Core migrations. |
 | `SampleAspireMySQL.AppDataMigration` | Applies the migrations at startup. The app host starts seeding only after its `/health` answers, and RESTful only after seeding is healthy, so nothing runs against an unmigrated schema. |
 | `SampleAspireMySQL.AppDataSeeding` | Seeds the users `gordon.hung` and `andy.lin` at startup. |

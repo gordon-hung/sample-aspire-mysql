@@ -22,7 +22,7 @@
 | 專案 | 職責 |
 |---|---|
 | `SampleAspireMySQL.AppHost` | Aspire app host。加入 `mysql` 伺服器與 `mysqldb` 資料庫，並以 `AddDotnetProject` 加入 migration、seeding 與 RESTful 專案。 |
-| `SampleAspireMySQL.ServiceDefaults` | 共用的 Aspire 預設：OpenTelemetry、健康檢查、服務探索與韌性。 |
+| `SampleAspireMySQL.ServiceDefaults` | 共用的 Aspire 預設：OpenTelemetry、健康檢查、服務探索與韌性，以及 migration、seeding、RESTful 三個應用程式共用的 Web API 設定（controller、Swagger、`InfoControllerBase`）。 |
 | `SampleAspireMySQL.MigrationEntry` | `MySqlContext`、`users` 實體設定與 EF Core migration。 |
 | `SampleAspireMySQL.AppDataMigration` | 啟動時套用 migration。App host 會等它的 `/health` 回應後才啟動 seeding，seeding 健康後才啟動 RESTful，確保不會在尚未 migration 的 schema 上執行。 |
 | `SampleAspireMySQL.AppDataSeeding` | 啟動時建立使用者 `gordon.hung` 與 `andy.lin`。 |
